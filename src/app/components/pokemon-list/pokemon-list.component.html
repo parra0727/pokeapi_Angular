@@ -1,0 +1,128 @@
+<!-- Contenedor principal de la aplicación -->
+<div class="pokemon-container">
+  <!-- Título principal de la página -->
+  <h1>Pokédex</h1>
+
+  <!-- Mensaje que se muestra mientras se cargan los datos -->
+  <div *ngIf="loading" class="loading">
+    <p>Cargando pokemones...</p>
+  </div>
+
+  <!-- Grid que muestra todos los pokemones en tarjetas -->
+  <div class="pokemon-grid" *ngIf="!loading && !selectedPokemon">
+    <!-- *ngFor repite este div por cada pokémon en la lista -->
+    <div 
+      class="pokemon-card" 
+      *ngFor="let pokemon of pokemonList"
+      (click)="onSelectPokemon(pokemon.name)">
+      <!-- Imagen del pokémon usando su ID desde la URL -->
+      <img 
+        [src]="'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' + pokemon.url.split('/')[6] + '.png'" 
+        [alt]="pokemon.name">
+      <!-- Nombre del pokémon en mayúsculas -->
+      <p>{{ pokemon.name | titlecase }}</p>
+    </div>
+  </div>
+
+  <!-- Contenedor que muestra los detalles del pokémon seleccionado -->
+  <div class="pokemon-details" *ngIf="selectedPokemon && !loading">
+    <!-- Botón para cerrar el contenedor de detalles -->
+    <button class="close-btn" (click)="closeDetails()">✕ Cerrar</button>
+    
+    <!-- Contenedor con toda la información del pokémon -->
+    <div class="details-content">
+      <!-- Sección superior con imagen y datos básicos -->
+      <div class="details-header">
+        <!-- Imagen grande del pokémon -->
+        <img 
+          [src]="selectedPokemon.sprites.other['official-artwork'].front_default" 
+          [alt]="selectedPokemon.name"
+          class="pokemon-image">
+        
+        <!-- Información básica del pokémon -->
+        <div class="basic-info">
+          <h2>{{ selectedPokemon.name | titlecase }}</h2>
+          <p><strong>ID:</strong> #{{ selectedPokemon.id }}</p>
+          <p><strong>Altura:</strong> {{ selectedPokemon.height / 10 }} m</p>
+          <p><strong>Peso:</strong> {{ selectedPokemon.weight / 10 }} kg</p>
+          <p><strong>Experiencia base:</strong> {{ selectedPokemon.base_experience }}</p>
+          
+          <!-- Lista de tipos del pokémon (fuego, agua, etc) -->
+          <div class="types">
+            <strong>Tipos:</strong>
+            <span 
+              class="type-badge" 
+              *ngFor="let type of selectedPokemon.types">
+              {{ type.type.name | titlecase }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección de estadísticas del pokémon -->
+      <div class="stats-section">
+        <h3>Estadísticas</h3>
+        <!-- Mostramos cada estadística con su nombre y valor -->
+        <div class="stat" *ngFor="let stat of selectedPokemon.stats">
+          <span class="stat-name">{{ stat.stat.name | titlecase }}:</span>
+          <span class="stat-value">{{ stat.base_stat }}</span>
+          <!-- Barra visual que representa el valor de la estadística -->
+          <div class="stat-bar">
+            <div class="stat-fill" [style.width.%]="(stat.base_stat / 255) * 100"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección de habilidades del pokémon -->
+      <div class="abilities-section">
+        <h3>Habilidades</h3>
+        <div class="abilities-grid">
+          <!-- Mostramos cada habilidad en una tarjeta -->
+          <div class="ability-card" *ngFor="let ability of selectedPokemon.abilities">
+            <p>{{ ability.ability.name | titlecase }}</p>
+            <!-- Indicamos si es una habilidad oculta -->
+            <span *ngIf="ability.is_hidden" class="hidden-tag">(Oculta)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección de movimientos del pokémon -->
+      <div class="moves-section">
+        <h3>Movimientos (primeros 20)</h3>
+        <div class="moves-grid">
+          <!-- Mostramos solo los primeros 20 movimientos para no saturar la página -->
+          <div class="move-card" *ngFor="let move of selectedPokemon.moves.slice(0, 20)">
+            {{ move.move.name | titlecase }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección de sprites (diferentes imágenes del pokémon) -->
+      <div class="sprites-section">
+        <h3>Sprites</h3>
+        <div class="sprites-grid">
+          <!-- Sprite frontal normal -->
+          <div *ngIf="selectedPokemon.sprites.front_default">
+            <p>Normal</p>
+            <img [src]="selectedPokemon.sprites.front_default" alt="Front">
+          </div>
+          <!-- Sprite trasero normal -->
+          <div *ngIf="selectedPokemon.sprites.back_default">
+            <p>Espalda</p>
+            <img [src]="selectedPokemon.sprites.back_default" alt="Back">
+          </div>
+          <!-- Sprite frontal shiny (versión brillante) -->
+          <div *ngIf="selectedPokemon.sprites.front_shiny">
+            <p>Shiny</p>
+            <img [src]="selectedPokemon.sprites.front_shiny" alt="Shiny">
+          </div>
+          <!-- Sprite trasero shiny -->
+          <div *ngIf="selectedPokemon.sprites.back_shiny">
+            <p>Shiny Espalda</p>
+            <img [src]="selectedPokemon.sprites.back_shiny" alt="Shiny Back">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

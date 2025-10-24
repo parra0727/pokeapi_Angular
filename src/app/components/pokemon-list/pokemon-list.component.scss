@@ -1,0 +1,484 @@
+// Estilos para el contenedor principal de la aplicación
+.pokemon-container {
+  // Usamos flexbox para centrar todo el contenido
+  display: flex;
+  // Los elementos se apilan verticalmente
+  flex-direction: column;
+  // Centramos horizontalmente
+  align-items: center;
+  // Padding alrededor del contenedor
+  padding: 20px;
+  // Color de fondo suave
+  background-color: #f5f5f5;
+  // Altura mínima de toda la ventana
+  min-height: 100vh;
+
+  // Estilos para el título principal
+  h1 {
+    // Color rojo típico de Pokémon
+    color: #dc0a2d;
+    // Tamaño grande del texto
+    font-size: 3rem;
+    // Margen inferior
+    margin-bottom: 30px;
+    // Sombra de texto para resaltar
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  // Estilos para el mensaje de carga
+  .loading {
+    // Tamaño del texto
+    font-size: 1.5rem;
+    // Color del texto
+    color: #666;
+    // Margen superior
+    margin-top: 50px;
+  }
+
+  // Grid para mostrar todos los pokemones
+  .pokemon-grid {
+    // Grid responsive que se adapta al tamaño de pantalla
+    display: grid;
+    // Columnas que se ajustan automáticamente con mínimo 150px
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    // Espacio entre las tarjetas
+    gap: 20px;
+    // Ancho máximo del grid
+    max-width: 1200px;
+    // Ocupa todo el ancho disponible
+    width: 100%;
+
+    // Estilos para cada tarjeta de pokémon
+    .pokemon-card {
+      // Color de fondo blanco
+      background: white;
+      // Bordes redondeados
+      border-radius: 10px;
+      // Padding interno
+      padding: 15px;
+      // Centrar contenido
+      text-align: center;
+      // Cambiamos el cursor a pointer al pasar el mouse
+      cursor: pointer;
+      // Transición suave para efectos hover
+      transition: transform 0.2s, box-shadow 0.2s;
+      // Sombra suave
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+      // Efecto al pasar el mouse sobre la tarjeta
+      &:hover {
+        // La tarjeta se eleva un poco
+        transform: translateY(-5px);
+        // Sombra más pronunciada
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      // Estilos para la imagen del pokémon
+      img {
+        // Ancho fijo
+        width: 100px;
+        // Alto fijo
+        height: 100px;
+        // Mantener proporción de la imagen
+        object-fit: contain;
+      }
+
+      // Estilos para el nombre del pokémon
+      p {
+        // Margen superior
+        margin-top: 10px;
+        // Texto en negrita
+        font-weight: bold;
+        // Color del texto
+        color: #333;
+        // Capitalizar primera letra
+        text-transform: capitalize;
+      }
+    }
+  }
+
+  // Contenedor para mostrar los detalles del pokémon seleccionado
+  .pokemon-details {
+    // Posición fija para que cubra toda la pantalla
+    position: fixed;
+    // Desde la esquina superior
+    top: 0;
+    // Desde la esquina izquierda
+    left: 0;
+    // Ancho completo
+    width: 100%;
+    // Alto completo
+    height: 100%;
+    // Fondo semi-transparente oscuro
+    background-color: rgba(0, 0, 0, 0.8);
+    // Aparece encima de todo
+    z-index: 1000;
+    // Permitir scroll si el contenido es muy largo
+    overflow-y: auto;
+    // Padding alrededor
+    padding: 20px;
+
+    // Botón para cerrar el contenedor de detalles
+    .close-btn {
+      // Posición fija en la esquina superior derecha
+      position: fixed;
+      // Distancia desde arriba
+      top: 20px;
+      // Distancia desde la derecha
+      right: 20px;
+      // Fondo rojo
+      background: #dc0a2d;
+      // Texto blanco
+      color: white;
+      // Sin borde
+      border: none;
+      // Padding interno
+      padding: 10px 20px;
+      // Bordes redondeados
+      border-radius: 5px;
+      // Cursor pointer
+      cursor: pointer;
+      // Tamaño de fuente
+      font-size: 1rem;
+      // Texto en negrita
+      font-weight: bold;
+      // Aparece encima del contenido
+      z-index: 1001;
+      // Transición suave
+      transition: background 0.3s;
+
+      // Efecto hover
+      &:hover {
+        // Rojo más oscuro
+        background: #a00821;
+      }
+    }
+
+    // Contenedor del contenido de detalles
+    .details-content {
+      // Fondo blanco
+      background: white;
+      // Bordes redondeados
+      border-radius: 15px;
+      // Padding interno
+      padding: 30px;
+      // Ancho máximo
+      max-width: 900px;
+      // Centrar horizontalmente
+      margin: 50px auto;
+      // Sombra
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+      // Sección del encabezado con imagen y datos básicos
+      .details-header {
+        // Flexbox para alinear imagen e info lado a lado
+        display: flex;
+        // Espacio entre elementos
+        gap: 30px;
+        // Margen inferior
+        margin-bottom: 30px;
+        // En pantallas pequeñas, apilar verticalmente
+        flex-wrap: wrap;
+        // Centrar contenido
+        align-items: center;
+
+        // Imagen grande del pokémon
+        .pokemon-image {
+          // Ancho de la imagen
+          width: 250px;
+          // Alto de la imagen
+          height: 250px;
+          // Mantener proporción
+          object-fit: contain;
+        }
+
+        // Información básica del pokémon
+        .basic-info {
+          // Ocupar espacio restante
+          flex: 1;
+          // Tamaño mínimo
+          min-width: 250px;
+
+          // Título con el nombre
+          h2 {
+            // Color rojo
+            color: #dc0a2d;
+            // Tamaño grande
+            font-size: 2.5rem;
+            // Margen inferior
+            margin-bottom: 15px;
+            // Capitalizar
+            text-transform: capitalize;
+          }
+
+          // Párrafos de información
+          p {
+            // Margen inferior
+            margin: 10px 0;
+            // Tamaño de fuente
+            font-size: 1.1rem;
+            // Color del texto
+            color: #555;
+          }
+
+          // Contenedor de tipos
+          .types {
+            // Margen superior
+            margin-top: 15px;
+
+            // Etiquetas de tipo
+            .type-badge {
+              // Display inline para estar en línea
+              display: inline-block;
+              // Padding interno
+              padding: 5px 15px;
+              // Margen
+              margin: 5px 5px 5px 0;
+              // Fondo azul
+              background: #3b4cca;
+              // Texto blanco
+              color: white;
+              // Bordes redondeados
+              border-radius: 20px;
+              // Texto en negrita
+              font-weight: bold;
+            }
+          }
+        }
+      }
+
+      // Sección de estadísticas
+      .stats-section {
+        // Margen inferior
+        margin-bottom: 30px;
+
+        // Título de la sección
+        h3 {
+          // Color
+          color: #333;
+          // Margen inferior
+          margin-bottom: 15px;
+          // Tamaño
+          font-size: 1.8rem;
+        }
+
+        // Cada estadística individual
+        .stat {
+          // Margen inferior
+          margin-bottom: 15px;
+
+          // Nombre de la estadística
+          .stat-name {
+            // Display inline-block
+            display: inline-block;
+            // Ancho fijo
+            width: 150px;
+            // Texto en negrita
+            font-weight: bold;
+            // Color
+            color: #555;
+          }
+
+          // Valor de la estadística
+          .stat-value {
+            // Display inline-block
+            display: inline-block;
+            // Ancho fijo
+            width: 50px;
+            // Color
+            color: #333;
+            // Texto en negrita
+            font-weight: bold;
+          }
+
+          // Barra de progreso
+          .stat-bar {
+            // Display inline-block
+            display: inline-block;
+            // Ancho
+            width: calc(100% - 220px);
+            // Alto
+            height: 20px;
+            // Fondo gris claro
+            background: #e0e0e0;
+            // Bordes redondeados
+            border-radius: 10px;
+            // Margen izquierdo
+            margin-left: 10px;
+            // Overflow oculto para los bordes redondeados
+            overflow: hidden;
+
+            // Relleno de la barra
+            .stat-fill {
+              // Alto completo
+              height: 100%;
+              // Fondo verde
+              background: linear-gradient(90deg, #4caf50, #8bc34a);
+              // Transición suave
+              transition: width 0.3s;
+            }
+          }
+        }
+      }
+
+      // Sección de habilidades
+      .abilities-section {
+        // Margen inferior
+        margin-bottom: 30px;
+
+        // Título
+        h3 {
+          // Color
+          color: #333;
+          // Margen inferior
+          margin-bottom: 15px;
+          // Tamaño
+          font-size: 1.8rem;
+        }
+
+        // Grid de habilidades
+        .abilities-grid {
+          // Display grid
+          display: grid;
+          // Columnas responsivas
+          grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+          // Espacio entre elementos
+          gap: 15px;
+
+          // Tarjeta de habilidad
+          .ability-card {
+            // Fondo
+            background: #f0f0f0;
+            // Padding
+            padding: 15px;
+            // Bordes redondeados
+            border-radius: 8px;
+            // Centrar texto
+            text-align: center;
+
+            // Párrafo
+            p {
+              // Margen
+              margin: 0;
+              // Texto en negrita
+              font-weight: bold;
+              // Color
+              color: #333;
+            }
+
+            // Etiqueta de habilidad oculta
+            .hidden-tag {
+              // Display block
+              display: block;
+              // Tamaño pequeño
+              font-size: 0.8rem;
+              // Color
+              color: #999;
+              // Margen superior
+              margin-top: 5px;
+            }
+          }
+        }
+      }
+
+      // Sección de movimientos
+      .moves-section {
+        // Margen inferior
+        margin-bottom: 30px;
+
+        // Título
+        h3 {
+          // Color
+          color: #333;
+          // Margen inferior
+          margin-bottom: 15px;
+          // Tamaño
+          font-size: 1.8rem;
+        }
+
+        // Grid de movimientos
+        .moves-grid {
+          // Display grid
+          display: grid;
+          // Columnas responsivas
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+          // Espacio entre elementos
+          gap: 10px;
+
+          // Tarjeta de movimiento
+          .move-card {
+            // Fondo
+            background: #e3f2fd;
+            // Padding
+            padding: 10px;
+            // Bordes redondeados
+            border-radius: 5px;
+            // Centrar texto
+            text-align: center;
+            // Tamaño de fuente
+            font-size: 0.9rem;
+            // Color
+            color: #1976d2;
+            // Texto en negrita
+            font-weight: 500;
+          }
+        }
+      }
+
+      // Sección de sprites
+      .sprites-section {
+        // Título
+        h3 {
+          // Color
+          color: #333;
+          // Margen inferior
+          margin-bottom: 15px;
+          // Tamaño
+          font-size: 1.8rem;
+        }
+
+        // Grid de sprites
+        .sprites-grid {
+          // Display grid
+          display: grid;
+          // 4 columnas
+          grid-template-columns: repeat(4, 1fr);
+          // Espacio entre elementos
+          gap: 20px;
+          // Centrar contenido
+          text-align: center;
+
+          // Cada sprite
+          div {
+            // Fondo
+            background: #f9f9f9;
+            // Padding
+            padding: 10px;
+            // Bordes redondeados
+            border-radius: 8px;
+
+            // Párrafo con título
+            p {
+              // Margen inferior
+              margin-bottom: 10px;
+              // Texto en negrita
+              font-weight: bold;
+              // Color
+              color: #666;
+            }
+
+            // Imagen del sprite
+            img {
+              // Ancho
+              width: 100px;
+              // Alto
+              height: 100px;
+              // Mantener proporción
+              object-fit: contain;
+            }
+          }
+        }
+      }
+    }
+  }
+}
